@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+    <meta name="theme-color" content="#090d0e">
+    <meta name="description" content="Survive the night in Hollow Creek, an abandoned town overrun by evil emoji. A playable horror survival game.">
+    <title>Evil Emoji: The Nightmare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="game-shell" aria-label="Evil Emoji: The Nightmare">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Evil Emoji: The Nightmare home"><span class="brand-mark">☠</span><span>HOLLOW<span class="brand-red">CREEK</span></span></a>
+        <div class="night-status"><span class="live-dot"></span><span id="clock">NIGHT 01 · 00:00</span><span class="weather">RAIN / 8°C</span></div>
+        <div class="top-actions"><button class="icon-button" id="map-toggle" aria-label="Toggle map" title="Map (M)">⌖</button><button class="icon-button" id="pause-button" aria-label="Pause" title="Pause (Esc)">Ⅱ</button></div>
+      </header>
+      <section class="stage-wrap" aria-label="Game view">
+        <canvas id="game" width="960" height="600" aria-label="Hollow Creek game world"></canvas>
+        <div class="vignette"></div>
+        <div class="hud-top">
+          <section class="survivor-card glass">
+            <div class="survivor-heading"><div class="avatar">☻</div><div><div class="survivor-name">SURVIVOR <span>01</span></div><div class="survivor-sub" id="location-label">RESIDENTIAL · HOLLOW CREEK</div></div></div>
+            <div class="stat-row"><span class="stat-icon heart">♥</span><div class="stat-track"><div class="stat-fill health-fill" id="health-fill"></div></div><span class="stat-value" id="health-value">100</span></div>
+            <div class="stat-row"><span class="stat-icon energy">ϟ</span><div class="stat-track"><div class="stat-fill stamina-fill" id="stamina-fill"></div></div><span class="stat-value" id="stamina-value">100</span></div>
+            <div class="needs-row"><span>HUNGER <b id="hunger-value">100</b></span><span>THIRST <b id="thirst-value">100</b></span><span>BATTERY <b id="battery-value">100</b></span></div>
+          </section>
+          <section class="mission-card glass"><div class="mission-kicker"><span class="mission-pip"></span> ACTIVE OBJECTIVE <span class="mission-index" id="mission-index">01 / 08</span></div><div class="mission-title" id="mission-title">A FRIENDLY FACE</div><div class="mission-copy" id="mission-copy">Find a weapon by the mailbox.</div><div class="mission-footer"><span id="mission-distance">⌖ 24 M</span><span id="mission-reward">◈ 40</span></div><div class="mission-progress"><i id="mission-progress"></i></div></section>
+          <div class="threat-pill" id="threat-pill"><span class="threat-eye">◉</span><span id="threat-text">NO THREAT DETECTED</span></div>
+        </div>
+        <div class="hud-bottom-left"><div class="compass glass"><span class="compass-n">N</span><span class="compass-dial">▲</span><span class="compass-label" id="compass-label">NORTH</span></div><div class="hint glass" id="prompt">WASD MOVE <i>·</i> SHIFT SPRINT <i>·</i> E INTERACT</div></div>
+        <div class="hud-bottom-right"><div class="ammo glass" id="weapon-readout"><span class="weapon-icon">⌁</span><span><b id="weapon-name">BARE HANDS</b><small id="weapon-ammo">MELEE · ∞</small></span></div><div class="coin-pill glass">◉ <b id="coin-value">140</b></div></div>
+        <div class="interaction-toast" id="toast" role="status" aria-live="polite"></div>
+        <div class="center-message" id="center-message"><span></span></div>
+        <div class="overlay hidden" id="pause-overlay"><div class="overlay-panel"><div class="overlay-eyebrow">HOLLOW CREEK · AFTER DARK</div><h1>TAKE A<br><em>BREATH.</em></h1><p>The town is still out there.</p><button class="primary-button" id="resume-button">RETURN TO THE NIGHT <span>→</span></button><div class="key-help">WASD MOVE <i>·</i> SPACE ATTACK <i>·</i> F FLASHLIGHT <i>·</i> M MAP <i>·</i> E INTERACT</div></div></div>
+        <div class="overlay hidden" id="gameover-overlay"><div class="overlay-panel"><div class="overlay-eyebrow">SIGNAL LOST · HOLLOW CREEK</div><h1>THE NIGHT<br><em>WON.</em></h1><p id="gameover-copy">The town keeps what it takes.</p><button class="primary-button" id="retry-button">TRY AGAIN <span>↻</span></button></div></div>
+        <div class="overlay hidden" id="win-overlay"><div class="overlay-panel"><div class="overlay-eyebrow">HOLLOW CREEK · DAWN</div><h1>YOU MADE<br><em>IT OUT.</em></h1><p>The nightmare ends. The town remembers.</p><button class="primary-button" id="newgame-button">PLAY AGAIN <span>↻</span></button></div></div>
+        <div class="mobile-controls" aria-label="Touch controls"><div class="move-pad" id="move-pad"><div class="move-stick" id="move-stick"></div></div><div class="action-pad"><button class="touch-button crouch-button" data-action="crouch"><span>▾</span><small>HIDE</small></button><button class="touch-button" data-action="jump"><span>↟</span><small>JUMP</small></button><button class="touch-button sprint-button" data-action="sprint"><span>ϟ</span><small>RUN</small></button><button class="touch-button attack-button" data-action="attack"><span>✦</span><small>ATTACK</small></button><button class="touch-button interact-button" data-action="interact"><span>◎</span><small>USE</small></button></div></div>
+      </section>
+      <footer class="bottom-bar"><div class="world-tag"><span class="world-pin">⌖</span><span id="zone-name">THE QUIET BLOCK</span><span class="separator">/</span><span>HOLLOW CREEK, 1998</span></div><div class="inventory-strip"><span class="inventory-label">POCKETS</span><span class="inventory-item" id="inventory-item">EMPTY</span><span class="inventory-slots"><i class="selected"></i><i></i><i></i></span><button id="inventory-button">[ I ] INVENTORY</button></div></footer>
+      <div class="inventory-modal hidden" id="inventory-modal"><div class="inventory-window"><button class="close-button" id="inventory-close" aria-label="Close inventory">×</button><div class="overlay-eyebrow">SURVIVOR INVENTORY</div><h2>WHAT YOU <em>CARRIED.</em></h2><div class="inventory-grid" id="inventory-grid"></div><div class="inventory-foot"><span>COINS SECURED</span><b>◉ <span id="modal-coins">140</span></b></div></div></div>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
